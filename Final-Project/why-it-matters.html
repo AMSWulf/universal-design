@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Why accessible design matters: the web was built universal, ability is a spectrum, and what bad design does to the people who run into it.">
+<title>Why it matters | Universal Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <a class="brand" href="index.html">Universal Design</a>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="why-it-matters.html" aria-current="page">Why</a></li>
+      <li><a href="what-universal-design-is.html">What</a></li>
+      <li><a href="how-to-build-it.html">How</a></li>
+    </ul>
+  </nav>
+</header>
+
+<nav class="jump" aria-labelledby="jump-h">
+  <h2 id="jump-h">Jump to</h2>
+  <ol>
+    <li><a href="#built-universal">The web was built universal</a></li>
+    <li><a href="#spectrum">Ability is a spectrum</a></li>
+    <li><a href="#self-blame">When bad design becomes self-blame</a></li>
+    <li><a href="#ugly">It looks ugly</a></li>
+    <li><a href="#cage">We built the cage ourselves</a></li>
+  </ol>
+</nav>
+
+<main id="main" tabindex="-1">
+<article>
+  <p class="kicker">01 Why</p>
+  <h1>Why it matters</h1>
+  <p class="lede">The case for this work is not a regulation. It is what happens to people when
+  a product decides, on their behalf, that they are not the user it had in mind.</p>
+
+  <h2 id="built-universal">The web was built universal</h2>
+  <p>In 1997, Tim Berners-Lee wrote that the power of the web is in its universality, and that
+  access by everyone regardless of disability is an essential property of it. He was describing
+  how the medium already worked.</p>
+  <p>A plain HTML document reflows to any screen, respects whatever text size the reader has
+  set, and reads aloud in the order it is written. Those behaviours come free, before anyone has
+  designed anything. Most of the work on this site is about not breaking them.</p>
+
+  <h2 id="spectrum">Ability is a spectrum, and the barrier sits in the product</h2>
+  <p>It is tempting to picture a small, fixed group of disabled users somewhere past the edge of
+  your real audience. That picture is wrong in both directions.</p>
+  <p>Everyone has a limit, and where it falls moves constantly. It moves with age, with injury,
+  with how tired you are, with whether you are holding a child in one arm, with whether the sun
+  is on your screen. Someone with perfect vision reading a phone in direct sunlight has, for
+  that moment, low vision.</p>
+  <p>The thing that does not move is the product. When a person cannot use what you built, the
+  barrier was built in. They did not show up carrying one.</p>
+
+  <div class="note">
+    <h3>Four questions about this page</h3>
+    <p>What changes about the page in front of you if you cannot see it at all, if you can see a
+    fraction of it at a time at four times magnification, if pressing a key takes effort and you
+    type one character every three seconds, or if you speak commands to the screen and the
+    software mishears the name of the link you want?</p>
+  </div>
+
+  <h2 id="self-blame">When bad design becomes self-blame</h2>
+  <p>There is an account, widely retold in accessibility training, of a woman who spent hours at
+  a time failing to use a piece of financial software. She did not conclude that the software
+  was badly built. She concluded that she was stupid and worthless.</p>
+  <p>Given a tool designed to fit her, she went on to run her own finances for the next decade.</p>
+  <p>That is the part the business case leaves out. A person who cannot use your product usually
+  does not blame your product. They blame themselves, quietly, and they leave. It never shows up
+  in your analytics, because what you would be measuring is an absence.</p>
+
+  <h2 id="ugly">"It looks ugly"</h2>
+  <p>This belief has a real origin. For years the standard way to make a site accessible was to
+  build a second, stripped-down version of it: no images, no layout, grey text on white. People
+  saw those pages and concluded that accessibility meant giving up design.</p>
+  <p>The honest answer is a building with a beautiful entrance and a plywood ramp bolted to the
+  side. Nobody looks at that and concludes ramps are ugly. They conclude that this ramp was an
+  afterthought. The bolt is the ugly part.</p>
+  <p>Designing for a range of people from the start constrains your palette and your type
+  slightly. It does not constrain your taste.</p>
+
+  <h2 id="cage">We built the cage ourselves</h2>
+  <p>A web page, left alone, reflows. It adapts to any window, any text size, any device. That
+  is the default state of the medium.</p>
+  <p>Fixed widths, locked font sizes and layouts that break under zoom are not the web being
+  difficult. They are things designers added, on purpose, to make the web behave like print.</p>
+  <p>Most people have this backwards. They think responsive and accessible design is work you do
+  to a web page. It is closer to the truth to say it is work you stop doing to it.</p>
+
+  <nav class="pager" aria-label="Between pages">
+    <a href="index.html" rel="prev">
+      <span class="ms" aria-hidden="true">arrow_back</span>
+      <span><span class="dir">Previous</span><span class="ttl">Home</span></span>
+    </a>
+    <a href="what-universal-design-is.html" rel="next">
+      <span><span class="dir">Next</span><span class="ttl">What universal design is</span></span>
+      <span class="ms" aria-hidden="true">arrow_forward</span>
+    </a>
+  </nav>
+</article>
+</main>
+
+<footer>
+  <p>Alexander Schwarz. Built for Universal Design, November 2026.</p>
+</footer>
+</body>
+</html>

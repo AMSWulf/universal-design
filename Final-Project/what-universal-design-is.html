@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="What universal design is: the definition, the seven principles translated to a browser, who you are designing for, WCAG and the three conformance levels.">
+<title>What universal design is | Universal Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <a class="brand" href="index.html">Universal Design</a>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="why-it-matters.html">Why</a></li>
+      <li><a href="what-universal-design-is.html" aria-current="page">What</a></li>
+      <li><a href="how-to-build-it.html">How</a></li>
+    </ul>
+  </nav>
+</header>
+
+<nav class="jump" aria-labelledby="jump-h">
+  <h2 id="jump-h">Jump to</h2>
+  <ol>
+    <li><a href="#claim">What universal design claims</a></li>
+    <li><a href="#principles">The seven principles</a></li>
+    <li><a href="#who">Who you are designing for</a></li>
+    <li><a href="#wcag">WCAG, POUR and the levels</a></li>
+    <li><a href="#limits">The honest limits</a></li>
+  </ol>
+</nav>
+
+<main id="main" tabindex="-1">
+<article>
+  <p class="kicker">02 What</p>
+  <h1>What universal design is</h1>
+  <p class="lede">A definition, seven principles from 1997 that still hold up, who you are
+  actually designing for, and the standard everyone cites.</p>
+
+  <h2 id="claim">What universal design claims</h2>
+  <p>Universal design is the design of products and environments to be usable by all people, to
+  the greatest extent possible, without the need for adaptation or specialised design.</p>
+  <p>Two phrases are doing the work. <em>To the greatest extent possible</em> admits that the
+  goal is a direction, not a finish line. <em>Without adaptation or specialised design</em> rules
+  out the separate accessible version: if your answer is a second site, you have not done
+  universal design, you have done segregation with better intentions.</p>
+
+  <h2 id="principles">The seven principles, translated to a browser</h2>
+  <p>Ronald Mace and a working group at North Carolina State University settled these in 1997.
+  They were written about physical environments, which is why they survive software fashion
+  cycles so well. Each one is a decision you make in markup or CSS.</p>
+  <dl>
+    <dt>Equitable use</dt>
+    <dd>One page that works for everyone. No text-only mirror, no "accessible version" link in
+    the footer.</dd>
+    <dt>Flexibility in use</dt>
+    <dd>Operable by mouse, keyboard, touch and voice. Text that resizes. No hijacked
+    scrolling.</dd>
+    <dt>Simple and intuitive use</dt>
+    <dd>Plain language, a predictable heading structure, navigation that stays where it was.</dd>
+    <dt>Perceptible information</dt>
+    <dd>Contrast that clears the threshold, real alternative text, captions. Never colour
+    alone.</dd>
+    <dt>Tolerance for error</dt>
+    <dd>Undo behind anything destructive, and error messages that say how to fix the
+    problem.</dd>
+    <dt>Low physical effort</dt>
+    <dd>Short forms, sensible autocomplete, no pointless precision demanded of the user.</dd>
+    <dt>Size and space for approach and use</dt>
+    <dd>Tap targets large enough to hit and far enough apart to not hit by accident.</dd>
+  </dl>
+
+  <h2 id="who">Who you are designing for</h2>
+  <p>Disabilities affecting web use are usually grouped as auditory, cognitive, physical, speech
+  and visual. That grouping is useful for organising your thinking and misleading if you stop
+  there, because it suggests a fixed population. Three things sit at the edges and belong inside
+  the circle:</p>
+  <ul>
+    <li><strong>Ageing.</strong> Vision, hearing, dexterity and memory all change. Nobody files
+    this under disability, and the design response is identical.</li>
+    <li><strong>Temporary.</strong> A broken wrist, an eye infection, a concussion. Weeks at a
+    time, and far more common than permanent impairment.</li>
+    <li><strong>Situational.</strong> Bright sun, a crowded train, one hand on a bag, a quiet
+    room where you cannot play audio.</li>
+  </ul>
+  <p>This is why the argument does not depend on a percentage. Everyone passes through these
+  states.</p>
+
+  <h2 id="wcag">WCAG, POUR and the three levels</h2>
+  <p>The Web Content Accessibility Guidelines organise everything under four principles. Content
+  must be <strong>perceivable</strong>, so users can take it in through a sense available to
+  them; <strong>operable</strong>, so they can work the interface;
+  <strong>understandable</strong>, so they can follow both the content and the behaviour; and
+  <strong>robust</strong>, so it survives contact with assistive technology. Those four initials
+  spell POUR, which is how everyone remembers them.</p>
+  <table>
+    <caption>Conformance levels and what each one means in practice</caption>
+    <thead>
+      <tr>
+        <th scope="col">Level</th>
+        <th scope="col">Means</th>
+        <th scope="col">Example</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">A</th>
+        <td>The floor. Below this, significant groups cannot use the content at all.</td>
+        <td>Every non-text item has a text alternative.</td>
+      </tr>
+      <tr>
+        <th scope="row">AA</th>
+        <td>The practical target, and the level most laws and policies name.</td>
+        <td>Body text at 4.5 to 1 contrast.</td>
+      </tr>
+      <tr>
+        <th scope="row">AAA</th>
+        <td>Reaches further. Not expected across a whole site, worth meeting where you can.</td>
+        <td>Body text at 7 to 1 contrast.</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <h3>What this site targets</h3>
+    <p>Every text colour here clears 7 to 1, and every control boundary and focus ring clears
+    3 to 1. A site arguing for this work should not be scraping the minimum.</p>
+  </div>
+
+  <h2 id="limits">The honest limits</h2>
+  <p>Some of this work helps one group and nobody else. Sign language video helps deaf signers.
+  It does nothing for a blind user, a person with a motor disability, or anyone in a loud room.
+  Context written specifically for screen readers helps screen reader users and is invisible to
+  everybody else.</p>
+  <p>Say that out loud. An argument claiming every accessibility feature benefits everyone
+  collapses the first time somebody finds a counterexample, and the counterexamples are easy to
+  find. Conceding the narrow cases is what makes the broad cases believable.</p>
+
+  <nav class="pager" aria-label="Between pages">
+    <a href="why-it-matters.html" rel="prev">
+      <span class="ms" aria-hidden="true">arrow_back</span>
+      <span><span class="dir">Previous</span><span class="ttl">Why it matters</span></span>
+    </a>
+    <a href="how-to-build-it.html" rel="next">
+      <span><span class="dir">Next</span><span class="ttl">How to build it</span></span>
+      <span class="ms" aria-hidden="true">arrow_forward</span>
+    </a>
+  </nav>
+</article>
+</main>
+
+<footer>
+  <p>Alexander Schwarz. Built for Universal Design, November 2026.</p>
+</footer>
+</body>
+</html>

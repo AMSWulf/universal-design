@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How to build accessibly: semantic HTML, heading outlines, keyboard operation and visible focus, contrast and colour, and the four manual test passes.">
+<title>How to build it | Universal Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <a class="brand" href="index.html">Universal Design</a>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="why-it-matters.html">Why</a></li>
+      <li><a href="what-universal-design-is.html">What</a></li>
+      <li><a href="how-to-build-it.html" aria-current="page">How</a></li>
+    </ul>
+  </nav>
+</header>
+
+<nav class="jump" aria-labelledby="jump-h">
+  <h2 id="jump-h">Jump to</h2>
+  <ol>
+    <li><a href="#semantic">Semantic HTML first</a></li>
+    <li><a href="#headings">The heading outline</a></li>
+    <li><a href="#keyboard">Keyboard and visible focus</a></li>
+    <li><a href="#contrast">Contrast and colour</a></li>
+    <li><a href="#passes">The four manual passes</a></li>
+  </ol>
+</nav>
+
+<main id="main" tabindex="-1">
+<article>
+  <p class="kicker">03 How</p>
+  <h1>How to build it</h1>
+  <p class="lede">Five decisions, in the order they stop mattering if you get the earlier ones
+  wrong. The last one is how you check your own work.</p>
+
+  <h2 id="semantic">Semantic HTML first</h2>
+  <p>HTML elements carry meaning. A <code>button</code> announces itself as a button, is
+  focusable, fires on Enter and Space, and participates in form submission. A <code>div</code>
+  with a click handler does none of that, and every one of those behaviours has to be rebuilt by
+  hand, correctly, forever.</p>
+  <pre><code>&lt;div class="btn" onclick="save()"&gt;Save&lt;/div&gt;
+
+&lt;button type="button" onclick="save()"&gt;Save&lt;/button&gt;</code></pre>
+  <p>The second line is shorter, works with a keyboard, and is announced correctly. The first is
+  the most common accessibility bug on the web.</p>
+
+  <h2 id="headings">The heading outline</h2>
+  <p>Screen reader users navigate by heading constantly. It is closer to how a sighted person
+  skims a page than reading top to bottom is.</p>
+  <p>Three rules cover almost everything. One <code>h1</code> per page, naming what the page is.
+  No skipped levels on the way down. And a heading names the section underneath it rather than
+  describing its own appearance, because <code>h3</code> is not a font size.</p>
+  <div class="note">
+    <h3>Check it in ten seconds</h3>
+    <p>Read only the headings on this page, in order, and nothing else. If that reads like a
+    sensible outline of the content, the structure is sound. If it reads like a list of
+    unrelated phrases, no amount of styling will fix it.</p>
+  </div>
+
+  <h2 id="keyboard">Keyboard operation and visible focus</h2>
+  <p>Everything reachable by pointer has to be reachable by key, in an order that matches the
+  visual one, with no trap. A keyboard trap is a component you can tab into and not out of, and
+  for someone who cannot use a mouse it ends the session.</p>
+  <p>The other half is visible focus. Removing the default ring is defensible. Removing it
+  without a replacement is not.</p>
+  <pre><code>:focus { outline: none; }
+
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }</code></pre>
+  <p>The first line on its own is the problem. The second is the fix, and it also respects the
+  fact that mouse users do not need to see the ring.</p>
+
+  <h2 id="contrast">Contrast and colour</h2>
+  <p>Three numbers cover most of it, and one rule sits beside them.</p>
+  <table>
+    <caption>Contrast thresholds, and what each one applies to</caption>
+    <thead>
+      <tr>
+        <th scope="col">Ratio</th>
+        <th scope="col">Applies to</th>
+        <th scope="col">Level</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">4.5 to 1</th>
+        <td>Body text against its background</td>
+        <td>AA</td>
+      </tr>
+      <tr>
+        <th scope="row">3 to 1</th>
+        <td>Large text, interface components, focus rings, meaningful graphics</td>
+        <td>AA</td>
+      </tr>
+      <tr>
+        <th scope="row">7 to 1</th>
+        <td>Body text, if you are reaching further</td>
+        <td>AAA</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>The rule beside them is that colour must never be the only thing carrying a meaning.
+  Roughly one man in ten has some form of colour vision deficiency, so a red field and a green
+  field look identical to a meaningful share of your users. That is why the links inside a
+  paragraph on this site are underlined, and why the ones that are not, in the navigation and
+  the pager, are marked by position and a border instead.</p>
+  <p>One trap worth knowing: contrast is measured against the actual background, not the one in
+  your design file. Light grey text over a photograph passes in Figma and fails on the page,
+  because a photograph is not a solid colour.</p>
+
+  <h2 id="passes">The four manual passes</h2>
+  <p>No tooling required, in the order that finds the most for the least effort.</p>
+  <ol>
+    <li><strong>Keyboard.</strong> Hands off the mouse entirely. Tab through the whole page. Can
+    you reach everything, see where you are at every stop, and get back out of every
+    component?</li>
+    <li><strong>Zoom.</strong> 200 percent, then 400 percent. Does the layout reflow, or does it
+    start scrolling sideways and clipping text?</li>
+    <li><strong>Links out of context.</strong> Collect every link on the page and read the list
+    on its own. "Read more" four times tells a screen reader user nothing.</li>
+    <li><strong>The basics.</strong> A unique and descriptive title, a <code>lang</code>
+    attribute on <code>html</code>, and a heading outline that makes sense read alone.</li>
+  </ol>
+  <p>An automated checker finds a minority of accessibility failures, and the ones it cannot
+  judge are all questions about meaning: whether the alt text describes the right thing, whether
+  the label makes sense to a human, whether the page can actually be completed. A page with zero
+  automated errors has cleared the floor. It has not been shown to work.</p>
+
+  <nav class="pager" aria-label="Between pages">
+    <a href="what-universal-design-is.html" rel="prev">
+      <span class="ms" aria-hidden="true">arrow_back</span>
+      <span><span class="dir">Previous</span><span class="ttl">What universal design is</span></span>
+    </a>
+    <a href="index.html" rel="next">
+      <span><span class="dir">Next</span><span class="ttl">Home</span></span>
+      <span class="ms" aria-hidden="true">arrow_forward</span>
+    </a>
+  </nav>
+</article>
+</main>
+
+<footer>
+  <p>Alexander Schwarz. Built for Universal Design, November 2026.</p>
+</footer>
+</body>
+</html>
