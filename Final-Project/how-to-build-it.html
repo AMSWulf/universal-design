@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="How to build accessibly: semantic HTML, heading outlines, keyboard operation and visible focus, contrast and colour, and the four manual test passes.">
+<meta name="description" content="How to build accessibly: semantic HTML, heading outlines, keyboard operation and visible focus, contrast and color, and the four manual test passes.">
 <title>How to build it | Universal Design</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,7 @@
     <li><a href="#semantic">Semantic HTML first</a></li>
     <li><a href="#headings">The heading outline</a></li>
     <li><a href="#keyboard">Keyboard and visible focus</a></li>
-    <li><a href="#contrast">Contrast and colour</a></li>
+    <li><a href="#contrast">Contrast and color</a></li>
     <li><a href="#passes">The four manual passes</a></li>
   </ol>
 </nav>
@@ -47,9 +47,9 @@
   <h2 id="semantic">Semantic HTML first</h2>
   <p>HTML elements carry meaning. A <code>button</code> announces itself as a button, is
   focusable, fires on Enter and Space, and participates in form submission. A <code>div</code>
-  with a click handler does none of that, and every one of those behaviours has to be rebuilt by
+  with a click handler does none of that, and every one of those behaviors has to be rebuilt by
   hand, correctly, forever.</p>
-  <pre><code>&lt;div class="btn" onclick="save()"&gt;Save&lt;/div&gt;
+  <pre tabindex="0" role="region" aria-label="Code sample, button markup"><code>&lt;div class="btn" onclick="save()"&gt;Save&lt;/div&gt;
 
 &lt;button type="button" onclick="save()"&gt;Save&lt;/button&gt;</code></pre>
   <p>The second line is shorter, works with a keyboard, and is announced correctly. The first is
@@ -74,13 +74,13 @@
   for someone who cannot use a mouse it ends the session.</p>
   <p>The other half is visible focus. Removing the default ring is defensible. Removing it
   without a replacement is not.</p>
-  <pre><code>:focus { outline: none; }
+  <pre tabindex="0" role="region" aria-label="Code sample, focus styles"><code>:focus { outline: none; }
 
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }</code></pre>
   <p>The first line on its own is the problem. The second is the fix, and it also respects the
   fact that mouse users do not need to see the ring.</p>
 
-  <h2 id="contrast">Contrast and colour</h2>
+  <h2 id="contrast">Contrast and color</h2>
   <p>Three numbers cover most of it, and one rule sits beside them.</p>
   <table>
     <caption>Contrast thresholds, and what each one applies to</caption>
@@ -109,14 +109,14 @@
       </tr>
     </tbody>
   </table>
-  <p>The rule beside them is that colour must never be the only thing carrying a meaning.
-  Roughly one man in ten has some form of colour vision deficiency, so a red field and a green
+  <p>The rule beside them is that color must never be the only thing carrying a meaning.
+  Roughly one man in ten has some form of color vision deficiency, so a red field and a green
   field look identical to a meaningful share of your users. That is why the links inside a
   paragraph on this site are underlined, and why the ones that are not, in the navigation and
   the pager, are marked by position and a border instead.</p>
   <p>One trap worth knowing: contrast is measured against the actual background, not the one in
-  your design file. Light grey text over a photograph passes in Figma and fails on the page,
-  because a photograph is not a solid colour.</p>
+  your design file. Light gray text over a photograph passes in Figma and fails on the page,
+  because a photograph is not a solid color.</p>
 
   <h2 id="passes">The four manual passes</h2>
   <p>No tooling required, in the order that finds the most for the least effort.</p>
