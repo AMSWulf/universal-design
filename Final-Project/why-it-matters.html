@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Why accessible design matters: the web was built universal, ability is a spectrum, and what bad design does to the people who run into it.">
+<meta name="description" content="Why accessible design matters: the web was built universal, ability is a spectrum, what bad design does to the people who run into it, and the two arguments for this work that give away too much.">
 <title>Why it matters | Universal Design</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,6 +34,7 @@
     <li><a href="#spectrum">Ability is a spectrum</a></li>
     <li><a href="#self-blame">When bad design becomes self-blame</a></li>
     <li><a href="#ugly">It looks ugly</a></li>
+    <li><a href="#arguments">Two arguments that backfire</a></li>
     <li><a href="#cage">We built the cage ourselves</a></li>
   </ol>
 </nav>
@@ -51,6 +52,9 @@
   <p>A plain HTML document reflows to any screen, respects whatever text size the reader has
   set, and reads aloud in the order it is written. Those behaviors come free, before anyone has
   designed anything. Most of the work on this site is about not breaking them.</p>
+  <p>Structure also fails in more than one place at once. The missing heading levels that strand
+  a screen reader user leave a search engine nothing to index and a responsive layout nothing to
+  reflow. Three symptoms, one cause.</p>
 
   <h2 id="spectrum">Ability is a spectrum, and the barrier sits in the product</h2>
   <p>It is tempting to picture a small, fixed group of disabled users somewhere past the edge of
@@ -61,13 +65,21 @@
   that moment, low vision.</p>
   <p>The thing that does not move is the product. When a person cannot use what you built, the
   barrier was built in. They did not show up carrying one.</p>
+  <p>The counts deserve care. One in five Americans traces to a 2000 census measure; Ireland's
+  2022 census reported 22 percent against 15 percent six years earlier, and most of that jump was
+  a change in the question. Every number here names its instrument, because the instruments
+  disagree more than the populations do.</p>
 
   <div class="note">
     <h3>Four questions about this page</h3>
-    <p>What changes about the page in front of you if you cannot see it at all, if you can see a
-    fraction of it at a time at four times magnification, if pressing a key takes effort and you
-    type one character every three seconds, or if you speak commands to the screen and the
-    software mishears the name of the link you want?</p>
+    <p>What changes about the page in front of you if:</p>
+    <ul>
+      <li>You cannot see it at all?</li>
+      <li>You can see a fraction of it at a time, at four times magnification?</li>
+      <li>Pressing a key takes effort, and you type one character every three seconds?</li>
+      <li>You speak commands to the screen, and the software mishears the name of the link you
+      want?</li>
+    </ul>
   </div>
 
   <h2 id="self-blame">When bad design becomes self-blame</h2>
@@ -88,6 +100,24 @@
   afterthought. The bolt is the ugly part.</p>
   <p>Designing for a range of people from the start constrains your palette and your type
   slightly. It does not constrain your taste.</p>
+  <p>The same period left a habit behind: treating the work as something to add after launch.
+  Retrofitting costs more, because by then the early decisions are load bearing. A parallel
+  version is worse, being a second product nobody is funded to maintain. One arts center left its
+  accessible page advertising concerts that had ended six years earlier.</p>
+
+  <h2 id="arguments">Two arguments that backfire</h2>
+  <p>Two arguments get made constantly in favor of this work, and both give away more than they
+  win.</p>
+  <p>The first is that search engines are effectively blind users, so accessible markup pays for
+  itself in ranking. The overlap is real: headings, alt text and descriptive link text feed both.
+  But a crawler is not a person and cannot be shut out of anything, and once the beneficiary has
+  been named as Google you have conceded that disabled users alone were not reason enough.</p>
+  <p>The second is the curb cut. Sidewalk cuts were won by wheelchair users and ended up serving
+  strollers, delivery carts, luggage and anyone with a bad knee. That history is accurate. The
+  trouble starts when it hardens into a promise that every accessibility feature pays off for
+  everyone, because some plainly do not, and a skeptic can find the exceptions in a minute. The
+  claim that survives is the smaller one: the spillover is common, it is a bonus, and it was
+  never the reason.</p>
 
   <h2 id="cage">We built the cage ourselves</h2>
   <p>A web page, left alone, reflows. It adapts to any window, any text size, any device. That

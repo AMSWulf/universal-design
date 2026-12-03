@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="How to build accessibly: semantic HTML, heading outlines, keyboard operation and visible focus, contrast and color, and the four manual test passes.">
+<meta name="description" content="How to build accessibly: semantic HTML and landmarks, heading outlines, keyboard operation and visible focus, alt text and labels and error messages, contrast and type, and the four manual test passes.">
 <title>How to build it | Universal Design</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,8 @@
     <li><a href="#semantic">Semantic HTML first</a></li>
     <li><a href="#headings">The heading outline</a></li>
     <li><a href="#keyboard">Keyboard and visible focus</a></li>
-    <li><a href="#contrast">Contrast and color</a></li>
+    <li><a href="#words">Alt text, labels and errors</a></li>
+    <li><a href="#contrast">Contrast, color and type</a></li>
     <li><a href="#passes">The four manual passes</a></li>
   </ol>
 </nav>
@@ -41,7 +42,7 @@
 <main id="main" tabindex="-1">
   <p class="kicker">03 How</p>
   <h1>How to build it</h1>
-  <p class="lede">Five decisions, in the order they stop mattering if you get the earlier ones
+  <p class="lede">Six decisions, in the order they stop mattering if you get the earlier ones
   wrong. The last one is how you check your own work.</p>
 
   <h2 id="semantic">Semantic HTML first</h2>
@@ -52,8 +53,15 @@
   <pre tabindex="0" role="region" aria-label="Code sample, button markup"><code>&lt;div class="btn" onclick="save()"&gt;Save&lt;/div&gt;
 
 &lt;button type="button" onclick="save()"&gt;Save&lt;/button&gt;</code></pre>
-  <p>The second line is shorter, works with a keyboard, and is announced correctly. The first is
-  the most common accessibility bug on the web.</p>
+  <p>The second line is a few characters longer and gets every one of those behaviors for free,
+  keyboard operation and the correct announcement included. The first is the most common
+  accessibility bug on the web.</p>
+  <p>The same logic scales up to the page. <code>header</code>, <code>nav</code>,
+  <code>main</code>, <code>aside</code> and <code>footer</code> are landmarks a screen reader can
+  list and jump straight to, for free.</p>
+  <p>ARIA is the opposite trap. It adds no functionality and only changes what gets announced,
+  so a <code>div</code> carrying <code>role="button"</code> with no key handling now claims to be
+  a button and is not. The first rule of ARIA is not to use it.</p>
 
   <h2 id="headings">The heading outline</h2>
   <p>Screen reader users navigate by heading constantly. It is closer to how a sighted person
@@ -61,6 +69,9 @@
   <p>Three rules cover almost everything. One <code>h1</code> per page, naming what the page is.
   No skipped levels on the way down. And a heading names the section underneath it rather than
   describing its own appearance, because <code>h3</code> is not a font size.</p>
+  <p>Headings are the visible edge of a decision made earlier. How the content divides and what
+  each part is called is settled before any styling exists, and styling cannot supply a structure
+  that was never built.</p>
   <div class="note">
     <h3>Check it in ten seconds</h3>
     <p>Read only the headings on this page, in order, and nothing else. If that reads like a
@@ -71,7 +82,8 @@
   <h2 id="keyboard">Keyboard operation and visible focus</h2>
   <p>Everything reachable by pointer has to be reachable by key, in an order that matches the
   visual one, with no trap. A keyboard trap is a component you can tab into and not out of, and
-  for someone who cannot use a mouse it ends the session.</p>
+  for someone who cannot use a mouse it ends the session. Custom dialogs and embedded third
+  party widgets are where they almost always turn up.</p>
   <p>The other half is visible focus. Removing the default ring is defensible. Removing it
   without a replacement is not.</p>
   <pre tabindex="0" role="region" aria-label="Code sample, focus styles"><code>:focus { outline: none; }
@@ -79,8 +91,26 @@
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }</code></pre>
   <p>The first line on its own is the problem. The second is the fix, and it also respects the
   fact that mouse users do not need to see the ring.</p>
+  <p>The skip link belongs here too, and it is the control most often built half right. An
+  <code>href</code> pointing at an <code>id</code> moves the viewport and leaves focus untouched,
+  so the next Tab carries on from the navigation. Giving the target
+  <code>tabindex="-1"</code> is what makes the jump real.</p>
 
-  <h2 id="contrast">Contrast and color</h2>
+  <h2 id="words">Alt text, labels and error messages</h2>
+  <p>Three jobs with one thing in common. Each puts into words something the interface is
+  saying by sight alone.</p>
+  <p>Alt text describes what an image is doing in context, not what it looks like. Ask what a
+  reader would lose if it failed to load, then write that. A decorative image takes an empty
+  <code>alt</code> attribute. A missing one is worse, because the screen reader reads the file
+  name aloud instead.</p>
+  <p>Every control needs a real label, tied by <code>id</code> or wrapped around the input.
+  Placeholder text does not count, since it vanishes the moment somebody types. Click the label
+  text: if focus lands in the field, the association is real.</p>
+  <p>An asterisk and a red border are a symbol and a color, and neither survives being read
+  aloud. Name the field, say what is wrong, and say what would be accepted. "Invalid entry"
+  identifies nothing.</p>
+
+  <h2 id="contrast">Contrast, color and type</h2>
   <p>Three numbers cover most of it, and one rule sits beside them.</p>
   <table>
     <caption>Contrast thresholds, and what each one applies to</caption>
@@ -117,6 +147,10 @@
   <p>One trap worth knowing: contrast is measured against the actual background, not the one in
   your design file. Light gray text over a photograph passes in Figma and fails on the page,
   because a photograph is not a solid color.</p>
+  <p>Readability is the other half of taking text in. A line runs comfortably at 50 to 75
+  characters, which is why the measure here is capped rather than filling the window, and line
+  height near 1.5 does more for a tired reader than any choice of typeface. Touch targets start
+  at 24 by 24 CSS pixels and are comfortable at 44 by 44.</p>
 
   <h2 id="passes">The four manual passes</h2>
   <p>No tooling required, in the order that finds the most for the least effort.</p>

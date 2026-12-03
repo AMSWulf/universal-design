@@ -252,6 +252,11 @@ main {
   margin-bottom: 0;
 }
 
+.note ul {
+  margin: 0;
+  padding-left: 1.3em;
+}
+
 table {
   width: 100%;
   max-width: 68ch;

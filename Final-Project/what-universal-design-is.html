@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="What universal design is: the definition, the seven principles translated to a browser, who you are designing for, WCAG and the three conformance levels.">
+<meta name="description" content="What universal design is: the definition, what it is not, the seven principles translated to a browser, who you are designing for, how people reach the page, WCAG and the law.">
 <title>What universal design is | Universal Design</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,6 +33,7 @@
     <li><a href="#claim">What universal design claims</a></li>
     <li><a href="#principles">The seven principles</a></li>
     <li><a href="#who">Who you are designing for</a></li>
+    <li><a href="#reach">How people reach the page</a></li>
     <li><a href="#wcag">WCAG, POUR and the levels</a></li>
     <li><a href="#limits">The limits</a></li>
   </ol>
@@ -51,6 +52,11 @@
   goal is a direction, not a finish line. <em>Without adaptation or specialized design</em> rules
   out the separate accessible version: if your answer is a second site, you have not done
   universal design, you have done segregation with better intentions.</p>
+  <p>Universal design and accessibility are different kinds of claim. Accessibility is a
+  property of the result, measurable afterward. Universal design is a method, the decision to
+  design for the whole range from the start, and a late audit can produce the first with none of
+  the second. Usability, search optimization and interoperability all overlap it, and none of
+  them substitutes for it.</p>
 
   <h2 id="principles">The seven principles, translated to a browser</h2>
   <p>Ronald Mace and a working group at North Carolina State University settled these in 1997.
@@ -92,6 +98,30 @@
   </ul>
   <p>This is why the argument does not depend on a percentage. Everyone passes through these
   states.</p>
+  <p>Two of those need more than a label. Cognitive disability is the largest group and the
+  least served, at 16 percent of working-age computer users in one survey. A diagnosis tells a
+  designer almost nothing actionable. The load the interface imposes does: what has to be held in
+  memory between steps, how much reading, whether there is time pressure, whether a mistake can
+  be undone.</p>
+  <p>Deaf is the other, and the capital D carries meaning. Capital-D Deaf describes a cultural
+  and linguistic identity built around a signed language, where lowercase deaf describes hearing
+  loss as an audiological fact. ASL is a full language with its own grammar, unrelated to English
+  rather than a signed version of it. Captions are the baseline for video and they do most of the
+  work. What they do not carry is the intonation and emotion in the audio, and WCAG notes that
+  written text is often a second language for signers.</p>
+
+  <h2 id="reach">How people reach the page</h2>
+  <p>You never need to know which software a reader is running, but the shape of it explains
+  most of what the How page asks for.</p>
+  <p>Assistive technology is software somebody adds in order to use a computer at all. Screen
+  readers turn the page into speech or braille and move by structure rather than position.
+  Magnifiers show a small window of the layout at a time. Speech recognition works by saying the
+  names of things aloud, so a control whose visible label and accessible name disagree can be
+  impossible to invoke. Switch access reaches everything in sequence, which is what makes a long
+  tab order expensive.</p>
+  <p>Adaptive strategies need no special software: larger text, captions on, 200 percent zoom,
+  keyboard because a mouse hurts. They are more common, and they break first on a page never
+  opened outside its design width.</p>
 
   <h2 id="wcag">WCAG, POUR and the three levels</h2>
   <p>The Web Content Accessibility Guidelines organize everything under four principles. Content
@@ -127,17 +157,15 @@
       </tr>
     </tbody>
   </table>
-  <div class="note">
-    <h3>What this site targets</h3>
-    <p>Every text color here clears 7 to 1, and every control boundary and focus ring clears
-    3 to 1. A site arguing for this work should not be scraping the minimum.</p>
-  </div>
-
+  <p>AA is where the law lands too, by reference more than by name. Section 508 governs federal
+  agencies, Section 504 reaches institutions taking federal money, and courts have applied ADA
+  Title III to websites for years without the statute mentioning one.</p>
   <h2 id="limits">The limits</h2>
-  <p>Some of this work helps one group and nobody else. Sign language video helps deaf signers.
-  It does nothing for a blind user or a person with a motor disability. Context written
-  specifically for screen readers helps screen reader users and is invisible to everybody
-  else.</p>
+  <p>Some of this work helps one group and nobody else. On a site publishing prerecorded video,
+  WCAG 1.2.6 asks for a sign language track alongside the captions, at level AAA. That track
+  helps deaf signers and does nothing at all for a blind user or a person with a motor
+  disability. Context written specifically for screen readers helps screen reader users and is
+  invisible to everybody else.</p>
   <p>An argument claiming every accessibility feature benefits everyone collapses the first time
   somebody finds a counterexample, and the counterexamples are easy to find. Conceding the
   narrow cases is what makes the broad cases believable.</p>
