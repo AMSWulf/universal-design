@@ -143,6 +143,12 @@ pre code {
   border-bottom: 1px solid var(--line);
 }
 
+.brand-h {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
 .brand {
   display: block;
   padding: 20px 24px 0;
